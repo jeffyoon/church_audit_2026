@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 부서별 회계감사 보고서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: 담임목사님께 올리는 정식 감사보고서, 차분하고 단정하게
+   IDEA   교회 결재 서류 — 결재란과 '적합' 직인이 찍힌 감사보고서 한 부
+   PICTURE 부서 지출을 영역별로 나눈 막대 + 21개 부서 순위 막대, 월별 누적 막대
+   COLOUR 흰 바탕, 먹색 글씨, 청색 표지 띠; 교육 청색 · 음악 주황 · 선교봉사 청록; 직인 주홍
+   TYPE   Noto Serif KR(제목) + Noto Sans KR(본문)
+   LAYOUT 표지 띠(제목+결재란) → 감사의견 → 핵심수치 → 그림 2단 → 음악/교육 → 절감안 → 반영표 → 전체표 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#161a21,#e9ecf1);--sub:light-dark(#5b6270,#9aa3b2);--rule:light-dark(#e2e5ea,#2a303a);--panel:light-dark(#f5f7fa,#171b22);--band:light-dark(#1f4e8c,#163b6b);--seal:light-dark(#c8102e,#ff5a6e);--edu:light-dark(#257de0,#338ced);--mus:light-dark(#f47230,#e76624);--mis:light-dark(#00b894,#00a888);--msn:light-dark(#f2a600,#d28e05);--good:light-dark(#0b7a3b,#4fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Noto Serif KR",serif;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--sub)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--band);color:#fff}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.cover .org{font-size:15px;opacity:.85;margin-bottom:10px}
+.cover h1{font-size:clamp(32px,4.6vw,50px);color:#fff}
+.cover .meta{margin-top:14px;font-size:15px;opacity:.9}
+.sign{border-collapse:collapse;background:#fff;color:#161a21;font-size:14px}
+.sign th,.sign td{border:1px solid #9aa6b8;width:84px;text-align:center}
+.sign th{padding:4px 0;font-weight:500;background:#eef2f7}
+.sign td{height:64px}
+.sign .vh{width:34px;writing-mode:vertical-rl;letter-spacing:.3em;background:#eef2f7;font-weight:500}
+@media(max-width:700px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.sign th,.sign td{width:70px}}
+</style>
+<header class="band cover">
+  <div class="wrap">
+    <div>
+      <div class="org">마천세계로교회 회계감사위원회</div>
+      <h1>2026년도 부서별 회계감사 보고서</h1>
+      <div class="meta">회계기간 2025년 12월 ~ 2026년 11월 · 23개 부서와 재정부 · 2026년 12월 보고</div>
+    </div>
+    <table class="sign" aria-label="결재란">
+      <tr><td class="vh" rowspan="2">결재</td><th>감사위원</th><th>재정부장</th><th>담임목사</th></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </table>
+  </div>
+</header>
+
+<style>
+.verdict .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.seal{width:118px;height:118px;border:5px double var(--seal);border-radius:50%;display:grid;place-items:center;color:var(--seal);font:700 34px/1 "Noto Serif KR",serif;transform:rotate(-8deg)}
+.seal small{display:block;font-size:12px;font-family:"Noto Sans KR";font-weight:500;text-align:center;margin-top:4px}
+.verdict h2{margin-bottom:8px}
+.verdict p{margin:0;max-width:68ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.verdict .kpis{grid-template-columns:repeat(auto-fit,minmax(11em,1fr));align-items:stretch;gap:0 24px}
+.kpi{padding:16px 18px 6px 0;border-bottom:1px solid var(--rule)}
+.kpi b{display:block;font:700 clamp(24px,2.6vw,30px)/1.15 "Noto Sans KR";letter-spacing:-.02em}
+.kpi span{font-size:14px;color:var(--sub)}
+@media(max-width:600px){.verdict .wrap{grid-template-columns:minmax(0,1fr)}.seal{width:96px;height:96px;font-size:28px}}
+</style>
+<section class="band verdict">
+  <div class="wrap">
+    <div class="seal"><div>적합<small>감사필</small></div></div>
+    <div>
+      <h2>감사 의견: 24개 회계 모두 ‘적합’</h2>
+      <p>23개 부서와 재정부의 월별 원장을 한 달도 빠짐없이 수동으로 검산했습니다. 보고된 수입·지출·월말 잔액이 원장과 모두 일치하며, 지적할 사항은 없습니다. 아래는 2027년 예산 편성에 참고하실 흐름과 절감 방안입니다.</p>
+    </div>
+  </div>
+  <div class="wrap kpis" id="kpis"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);margin-top:22px}
+.share{display:flex;height:64px;border-radius:4px;overflow:hidden;gap:2px;background:var(--bg)}
+.share div{display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.glist{margin:18px 0 0;padding:0;list-style:none}
+.glist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.glist li b{font-size:17px}
+.lead{margin:16px 0 0;color:var(--sub);font-size:15px}
+.rows{display:grid;gap:5px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:6.6em minmax(0,1fr) max-content;gap:8px}}
+.row .bar{height:16px;border-radius:0 4px 4px 0}
+.row .v{text-align:right}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <h2>부서 지출 6억 6,136만원 중 교육 40%, 선교 40%, 음악 12%, 전도·봉사·양육 9%</h2>
+    <div class="two">
+      <div>
+        <div class="share" id="share" role="img" aria-label="영역별 지출 비중"></div>
+        <ul class="glist" id="glist"></ul>
+        <p class="lead">선교는 선교위원회 한 곳이 2억 6,311만원(부서 지출의 40%)을 집행했습니다. 여러 부서가 나눠 쓰는 영역으로는 교육(장학위원회 포함 10개 부서, 2억 6,368만원)과 음악(6개 부서, 7,616만원)이 크며, 두 영역을 합하면 3억 3,984만원(51%)입니다. 아래 상세 분석과 절감 방안은 이 두 영역을 다룹니다.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">부서별 연간 지출</h3>
+        <div class="rows" id="rank"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fig{position:relative;min-height:340px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Noto Sans KR",sans-serif;font-size:13px;fill:var(--sub);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;font-size:13px;box-shadow:0 4px 14px rgb(0 0 0/.12);display:none;min-width:170px;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px}
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;margin-top:34px;padding:22px;background:var(--panel);border-radius:8px}
+.fin .fig{min-height:200px;margin-top:0}
+@media(max-width:820px){.fin{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>지출은 성탄·부활절, 여름 행사, 연말에 몰립니다</h2>
+    <div class="legend"><span><i class="dot" style="background:var(--edu)"></i>교육</span><span><i class="dot" style="background:var(--mus)"></i>음악</span><span><i class="dot" style="background:var(--mis)"></i>전도·봉사·양육</span><span class="muted">막대를 누르거나 마우스를 올리면 금액이 보입니다 · 선교위원회·장학위원회는 연간 합계만 있어 월별 그래프에서 빠졌습니다</span></div>
+    <div class="fig" id="mfig"><svg id="msvg" role="img" aria-label="월별 부서 지출"></svg><div class="tip" id="mtip"></div></div>
+    <div class="fin" style="background:var(--bg)">
+      <div>
+        <h3>교회 일반회계(재정부)</h3>
+        <p class="muted" style="font-size:15px;margin:8px 0 0">연 수입 <b class="num" style="color:var(--ink)">30억 5,462만원</b>, 지출 <b class="num" style="color:var(--ink)">30억 4,463만원</b>. 잔액은 6,786만원에서 <b class="num" style="color:var(--ink)">7,785만원</b>으로 999만원 늘었습니다. 1월(송구영신·특새), 4월(부활절·특새), 10월(추수감사·특새)에 수입이 크게 들어옵니다. 부서 보조금은 이 회계에서 지급되므로 부서 합계와 따로 봅니다.</p><div class="legend"><span><i class="dot" style="background:var(--edu)"></i>수입</span><span><i class="dot" style="background:color-mix(in srgb,var(--sub) 55%,var(--bg))"></i>지출</span></div>
+      </div>
+      <div class="fig" id="ffig"><svg id="fsvg" role="img" aria-label="재정부 월별 수입과 지출"></svg><div class="tip" id="ftip"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.deep{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);margin-top:22px}
+.find{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.find li{padding:14px 16px;background:var(--panel);border-radius:6px}
+.ops{display:grid;gap:18px;margin-top:28px}
+.op{border:1.5px solid var(--mus);border-radius:8px;padding:20px 22px}
+.op h3{margin-bottom:10px}
+.op p{margin:0 0 10px;max-width:none}
+.pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:6px}
+.pc ul{margin:6px 0 0;padding-left:1.1em;font-size:15px;color:var(--sub)}
+@media(max-width:820px){.pc{grid-template-columns:minmax(0,1fr)}}
+.find b{display:block;font-size:16px;margin-bottom:2px}
+.find span{font-size:15px;color:var(--sub)}
+.stage{font-size:13px;color:var(--sub);margin:12px 0 4px}
+.meter{height:14px;border-radius:4px;background:var(--rule);overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;background:var(--edu)}
+.cmp{display:grid;grid-template-columns:3em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.cmp i{height:14px;border-radius:0 4px 4px 0;display:block}
+@media(max-width:820px){.deep{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="music">
+  <div class="wrap">
+    <h2><i class="dot" style="background:var(--mus);width:14px;height:14px"></i>음악: 연 7,616만원, 세 찬양대 예산의 대부분은 간식비</h2>
+    <div class="deep">
+      <div>
+        <div class="rows" id="mrank"></div>
+        <h3 style="margin:22px 0 6px;font-size:17px">찬양대별 솔리스트 지원금 반영 방식</h3>
+        <table class="t" style="font-size:14px">
+          <thead><tr><th>찬양대</th><th class="r">연간 지출</th><th>솔리스트 지원금</th></tr></thead>
+          <tbody>
+            <tr><td>호산나</td><td class="r num">2,058만원</td><td>받음 · 찬양대 회계에 <b>포함</b></td></tr>
+            <tr><td>시온</td><td class="r num">1,229만원</td><td>받음 · 찬양대 회계에 <b>미포함</b><br>+ 음악위원회 추가 지원 월 10만원</td></tr>
+            <tr><td>글로리아</td><td class="r num">1,094만원</td><td>받지 않음</td></tr>
+          </tbody>
+        </table>
+        <p class="lead" style="font-size:14px">호산나찬양대의 금액이 큰 것은 솔리스트 지원금이 들어 있기 때문입니다. 시온찬양대의 1,229만원에는 솔리스트 지원금이 빠져 있으므로, 세 찬양대의 지출을 그대로 비교하면 안 됩니다.</p>
+      </div>
+      <ul class="find">
+        <li><b>호산나·시온·글로리아 모두 예산 대부분이 간식비</b><span>세 찬양대 지출 합계는 4,380만원(음악 지출의 58%)입니다. 호산나는 솔리스트 지원금을 뺀 나머지 대부분이, 시온과 글로리아는 지출 대부분이 주일 간식비입니다.</span></li>
+        <li><b>음악위원회가 시온찬양대에만 솔리스트 지원금 추가 지급</b><span>음악위원회 원장에 ‘시온 sop soli 100,000원’으로 기재되어 있고(2025년 12월, 2026년 7월), 월별 보고서에도 1·2·5·6·8·9·11월에 ‘SOLI지원’이 표시되어 있습니다. 확인된 달만 9개월입니다.</span></li>
+        <li><b>성탄(12월)·부활절(4월) 두 달에 1,722만원</b><span>음악 연간 지출의 23%입니다. 칸타타 격려금과 찬양대 간 찬조가 여러 부서 장부에 나뉘어 기록됩니다.</span></li>
+        <li><b>찬양사역위원회는 지출의 약 79%가 매달 같은 금액</b><span>섹션지원이 매월 약 120만원씩 나가 연 1,440만원 수준입니다.</span></li>
+      </ul>
+    </div>
+    <div class="ops">
+      <div class="op">
+        <h3>감사위원회 의견 ① 시온찬양대 솔리스트 추가 지원은 형평성에 맞지 않습니다</h3>
+        <p>호산나찬양대는 솔리스트 지원금을 자기 예산 안에서 쓰고, 글로리아찬양대는 지원금을 받지 않습니다. 시온찬양대는 이미 솔리스트 지원금을 받고 있는데(찬양대 회계에는 미포함), 여기에 음악위원회가 월 10만원을 더 지급하고 있습니다. 같은 음악위원회 아래 찬양대 사이에 지원 기준이 달라 형평성의 원칙에 맞지 않는다고 판단합니다.</p>
+        <p><b>권고</b> 2027년 예산부터 음악위원회의 시온찬양대 솔리스트 추가 지원(월 10만원, 연 최대 120만원)을 중단합니다. 솔리스트 지원이 필요하면 세 찬양대에 같은 기준을 정해 각 찬양대 예산에 편성하고, 받은 지원금은 모두 해당 찬양대 회계에 기재하도록 합니다.</p>
+        <p class="muted" style="font-size:14px">이 의견은 지원 기준의 형평성에 관한 것이며, 시온찬양대와 음악위원회의 회계 처리(수입·지출·잔액)는 적합합니다.</p>
+      </div>
+      <div class="op">
+        <h3>감사위원회 의견 ② 찬양대 간식은 공동 구매 후 나눠 주는 방식을 권합니다</h3>
+        <p>세 찬양대가 같은 용도(주일 간식)로 각자 구입하고 있으므로, 음악위원회가 한꺼번에 사서 인원수에 맞춰 나눠 주는 편이 낫다고 봅니다.</p>
+        <div class="pc">
+          <div><b>기대 효과</b><ul><li>대량 구매로 단가 인하 (간식비 10~20% 절감 예상, 1,000만원당 100만~200만원)</li><li>영수증이 한곳으로 모여 회계가 투명해짐</li><li>찬양대원 1인당 같은 기준이 적용되어 형평성 확보</li><li>각 찬양대 총무의 구입·정산 업무 감소</li></ul></div>
+          <div><b>유의할 점</b><ul><li>찬양대마다 연습 시간과 인원, 선호가 다름</li><li>주문·보관·배분을 맡을 담당자가 필요</li><li>찬양대의 자율 운영 폭이 줄어듦</li></ul></div>
+          <div><b>운영 방안</b><ul><li>1인당 주간 간식 단가를 정함</li><li>기본 품목은 음악위원회가 주 단위로 공동 주문, 매월 인원수 비례 배분</li><li>간식 예산의 일부(예: 20%)는 각 찬양대 자율 사용으로 남김</li><li>3개월 시범 운영 후 비용 비교, 2027년 하반기 확대 여부 결정</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="edu" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <h2><i class="dot" style="background:var(--edu);width:14px;height:14px"></i>교육: 연 2억 6,368만원, 교회학교 지출의 3분의 1이 여름 3개월에</h2>
+    <p class="muted" style="margin:8px 0 0;font-size:15px">교회학교·교육위원회 9개 부서 2억 1,602만원 + 장학위원회 4,766만원</p>
+    <div class="deep">
+      <div id="erank"></div>
+      <ul class="find">
+        <li><b>6~8월 여름 행사에 7,194만원 (교회학교 지출의 33%)</b>
+          <div class="meter"><i style="width:33.3%"></i></div>
+          <span>예품1·2부 여름성경학교 달(7월) 2,091만원, 성품1·2부 하계수련회(7~8월) 1,818만원이 각 부서에서 따로 장소·버스를 계약했습니다.</span></li>
+        <li><b>청년부 여름수련회, 예산의 두 배</b>
+          <div class="cmp"><span>예산</span><i style="width:47%;background:color-mix(in srgb,var(--edu) 45%,var(--bg))"></i><span class="num" style="text-align:right">1,000만원</span></div>
+          <div class="cmp"><span>실제</span><i style="width:100%;background:var(--edu)"></i><span class="num" style="text-align:right">약 2,121만원</span></div>
+          <span>항공 예약 포함(7월까지 1,233만원 + 8월 889만원). 하계 회비 750만원과 후원금 100만원으로 일부를 충당했습니다.</span></li>
+        <li><b>연말(11~12월)에 3,892만원</b><span>성탄 선물, 졸업 선물, 출석·온세대 시상품, 사임 교사 선물을 부서마다 따로 구입합니다.</span></li>
+        <li><b>장학위원회: 지출보다 많은 기금 보유</b><span>올해 수입 4,630만원, 지급 4,766만원으로 136만원을 기금에서 더 썼습니다. 연말 잔액 5,708만원은 1년 지급액보다 많습니다.</span></li>
+        <li><b>부서마다 남는 돈의 차이가 큽니다</b><span>하품2부는 연말 잔액 471만원(약 4.5개월 운영비)이 남았고, 성품1부는 0.8만원으로 거의 다 썼습니다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.cbar{display:flex;height:44px;border-radius:4px;overflow:hidden;gap:2px;margin:14px 0 4px}
+.cbar div{display:grid;place-items:center;font-size:14px;font-weight:700}
+.clist{margin:10px 0 0;padding:0;list-style:none}
+.clist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.clist small{display:block;color:var(--sub);font-size:13px}
+</style>
+<section class="band" id="educ" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <h2>교육위원회 점검: 지출의 <span class="num">47%가</span> 교사 행사·선물, <span class="num">21%는</span> 부서로 다시 나눠 준 돈</h2>
+    <p class="muted" style="margin:8px 0 0;font-size:15px">교육위원회 연간 지출 1,265만원(수입 1,135만원, 잔액 205만원 → 75만원). 항목별 내역은 4월·6월 원장과 월별 보고서의 주요 내용을 기준으로 나눴습니다.</p>
+    <div class="deep">
+      <div>
+        <div class="cbar" role="img" aria-label="교육위원회 지출 구성">
+          <div style="flex:46.6;background:var(--edu);color:#fff">47%</div>
+          <div style="flex:21.3;background:color-mix(in srgb,var(--edu) 55%,var(--bg))">21%</div>
+          <div style="flex:32.0;background:var(--rule)">32%</div>
+        </div>
+        <ul class="clist">
+          <li><span><i class="dot" style="background:var(--edu)"></i><b>교사 교육·격려 행사</b><small>4월 교사헌신예배·교사교육(식대 100만, 강사료 100만, 교사 선물 경량우산 125개 187만 등 411만) + 10월 하반기 교사세미나 178.5만</small></span><span class="num">590만원</span><span class="num muted">46.6%</span></li>
+          <li><span><i class="dot" style="background:color-mix(in srgb,var(--edu) 55%,var(--bg))"></i><b>부서로 다시 나눠 준 지원금</b><small>특새 70만(3월), 여름성경학교 70만(6월), 상반기 온세대 시상금 60만(6월), 가을특새 70만(10월)</small></span><span class="num">270만원</span><span class="num muted">21.3%</span></li>
+          <li><span><i class="dot" style="background:var(--rule)"></i><b>운영비·기타</b><small>여름사역 현수막 23.8만, 목사안수 축하 30만, 새생명나무 12.7만, 복사·사무용품 등과 보고서에 내용이 적히지 않은 달의 지출</small></span><span class="num">405만원</span><span class="num muted">32.0%</span></li>
+        </ul>
+      </div>
+      <ul class="find">
+        <li><b>① 교사 행사·선물에 지출의 절반 가까이</b><span>4월 한 달에만 447만원이 나갔습니다. 교사헌신예배 저녁식사 준비금 100만원, 강사료 100만원이 나갔고, 10월 교사세미나에 178.5만원을 더 썼습니다. 교사 선물(우산 125개)도 187만원입니다.</span></li>
+        <li><b>② 교사 격려비가 교육위원회와 각 부서에서 이중으로</b><span>부서들도 자기 예산으로 교사 행사를 따로 합니다. 예: 예품1부 3월 교사 야유회 식사 61.7만원, 하품3부 4월 교사단합 35.8만원, 9월 교사 간식·음료 약 30만원, 각 부서 월례회 식비·교사 커피·사임교사 선물. 교사 1인당 연간 얼마가 쓰이는지 어느 장부로도 알 수 없습니다.</span></li>
+        <li><b>③ 같은 돈이 두 장부를 거쳐 갑니다</b><span>교회 보조금을 받아 특새·성경학교·시상 지원금으로 부서에 다시 나눠 주는데, 부서도 교회 보조금을 직접 받습니다. 온세대 시상은 교육위원회 시상금과 별도로 예품1부·하품3부가 자기 예산으로 시상품을 또 샀습니다. 8월 지출 53.6만원도 부서 교사교육지원금으로 보입니다(하품3부 9월 원장에 ‘교육위원회 교사교육지원금 25.5만원’ 입금, 확인 필요).</span></li>
+        <li><b>④ 12개월 중 4개월만 지출 내용 기재</b><span>3·4·6·10월만 주요 내용이 있고, 나머지 8개월 지출 290만원은 보고서만으로는 용도를 알 수 없습니다. 내년 예산을 세울 근거가 부족합니다.</span></li>
+      </ul>
+    </div>
+    <h3 style="margin:30px 0 4px">교육위원회 개선안</h3>
+    <table class="t stack" style="margin-top:10px">
+      <thead><tr><th>항목</th><th>현재</th><th>개선안</th><th>기대 효과</th></tr></thead>
+      <tbody>
+        <tr><td data-l="항목">교사 행사</td><td data-l="현재">헌신예배 식대 100만 · 강사료 100만, 세미나 178.5만</td><td data-l="개선안">식사는 교회 식당·주방 봉사와 연계하고, 강사 초청은 연 1회로 줄여 다른 1회는 교역자 강의나 노회 연합 교사 세미나 참석으로 대신</td><td data-l="기대 효과">행사비 10~30%</td></tr>
+        <tr><td data-l="항목">교사 선물</td><td data-l="현재">경량우산 125개 187만원</td><td data-l="개선안">해마다 하는 단체 선물인지 다시 정하고, 한다면 교사 교육 자료·도서처럼 교육 목적 물품으로</td><td data-l="기대 효과">선물비 절감</td></tr>
+        <tr><td data-l="항목">교사 격려비</td><td data-l="현재">교육위원회와 9개 부서가 각각 집행</td><td data-l="개선안">교사 1인당 연간 격려비 한도를 정하고, 전체 행사는 교육위원회, 부서는 월례회 다과로 역할 구분</td><td data-l="기대 효과">이중 집행 방지</td></tr>
+        <tr><td data-l="항목">부서 지원금</td><td data-l="현재">270만원을 받아 부서로 다시 지급</td><td data-l="개선안">부서 예산에 처음부터 넣거나, 시상품은 교육위원회가 일괄 구매해 나눠 줌(둘 중 하나로)</td><td data-l="기대 효과">장부 기록 1회, 행사별 총비용 파악</td></tr>
+        <tr><td data-l="항목">보고서 기재</td><td data-l="현재">4개월만 주요 내용 기재</td><td data-l="개선안">매월 교사교육 · 부서지원 · 행사 · 운영비 네 칸으로 합계 기재</td><td data-l="기대 효과">다음 해 예산 근거</td></tr>
+        <tr><td data-l="항목">현수막</td><td data-l="현재">여름사역 현수막 23.8만원, 부서별로도 행사마다 제작</td><td data-l="개선안">날짜를 넣지 않은 재사용 디자인, 부서 공동 제작</td><td data-l="기대 효과">소액 절감</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:14px;margin-top:12px">교사 행사·선물 590만원의 10~30%를 줄이면 연 약 60만~180만원(추정)입니다. 이 점검은 예산 효율에 관한 것이며, 교육위원회의 회계 처리(수입·지출·잔액)는 적합합니다.</p>
+  </div>
+</section>
+
+<style>
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.col h3{padding-bottom:8px;border-bottom:3px solid var(--c);margin-bottom:10px}
+.idea{padding:14px 0;border-bottom:1px solid var(--rule)}
+.idea b{display:block;font-size:16px}
+.idea p{margin:4px 0 6px;font-size:15px;color:var(--sub)}
+.idea .eff{font-size:14px;font-weight:500;color:var(--good)}
+.total{margin-top:26px;padding:20px 22px;background:var(--band);color:#fff;border-radius:8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.total b{font:700 clamp(26px,3vw,36px)/1.1 "Noto Sans KR";white-space:nowrap}
+@media(max-width:900px){.ideas{grid-template-columns:minmax(0,1fr)}.total{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--panel)" id="save">
+  <div class="wrap">
+    <h2>활동은 지키고 방식을 바꿔 줄일 수 있는 곳</h2>
+    <div class="ideas">
+      <div class="col" style="--c:var(--mus)"><h3>음악</h3>
+        <div class="idea"><b>찬양대 간식 공동 구매 후 배분</b><p>호산나·시온·글로리아의 주일 간식을 음악위원회가 1인당 단가 기준으로 공동 주문하고 인원수에 맞춰 나눠 줍니다. 위 감사위원회 의견 ② 참고.</p><span class="eff">간식비 10~20% 절감</span></div>
+        <div class="idea"><b>솔리스트 지원 기준 통일</b><p>음악위원회의 시온찬양대 추가 지원(월 10만원)을 중단하고, 세 찬양대에 같은 기준을 적용해 각 찬양대 회계에 기재합니다.</p><span class="eff">형평성 확보, 연 최대 120만원</span></div>
+        <div class="idea"><b>절기 행사를 음악위원회 통합 예산으로</b><p>성탄·부활절 칸타타와 찬양제를 한 예산으로 묶고, 찬양대 간 찬조는 없앱니다.</p><span class="eff">두 달 1,722만원의 10% ≈ 170만원</span></div>
+        <div class="idea"><b>악보 공동 보관</b><p>구입한 악보를 음악위원회가 공용으로 보관해 찬양대끼리 재사용합니다(저작권 범위 안에서).</p><span class="eff">악보 중복 구입 방지</span></div>
+        <div class="idea"><b>찬양사역 섹션지원 연간 약정</b><p>삭감보다 연간 약정으로 역할과 금액을 정해 두어 예산 예측을 쉽게 합니다.</p><span class="eff">연 1,440만원 규모를 계획 아래 관리</span></div>
+      </div>
+      <div class="col" style="--c:var(--edu)"><h3>교육</h3>
+        <div class="idea"><b>여름성경학교·수련회 공동 계약</b><p>같은 시기에 열리는 예품1·2부 성경학교, 성품1·2부 수련회의 장소·버스를 교육위원회가 함께 조기 예약합니다.</p><span class="eff">여름 7,194만원의 5~10% ≈ 360만~720만원</span></div>
+        <div class="idea"><b>청년부 수련회 예산 현실화</b><p>국내·해외 여부를 예산 편성 전에 정하고, 항공 조기 예약 시점과 회비 분담 비율을 미리 정해 둡니다.</p><span class="eff">예산 초과 1,121만원 재발 방지</span></div>
+        <div class="idea"><b>선물·시상품 교육위원회 일괄 구매</b><p>성탄·졸업·시상·교사 선물을 연 2회(6월, 11월) 한꺼번에 주문합니다.</p><span class="eff">대량 구매 할인 10% 안팎</span></div>
+        <div class="idea"><b>교육위원회 교사 행사·선물 기준 정하기</b><p>교사 1인당 연간 격려비 한도를 정하고, 헌신예배 식사는 교회 식당과 연계, 강사 초청은 연 1회로 줄입니다. 부서로 다시 나눠 주는 지원금은 부서 예산에 직접 편성합니다.</p><span class="eff">교사 행사·선물 590만원의 10~30% ≈ 60만~180만원</span></div>
+        <div class="idea"><b>장학기금 운용 기준 정하기</b><p>장학기금의 적립 목표액과 연간 지급 한도를 정해 두면, 잔액 5,708만원을 얼마나 유지하고 얼마를 쓸지 예산 편성 때 바로 판단할 수 있습니다.</p><span class="eff">기금 규모 관리 기준 마련</span></div>
+        <div class="idea"><b>공과책·장비 공동 구매와 공용 대여</b><p>공과책은 일괄 주문하고, 무선마이크 같은 장비는 교육위원회 공용으로 두고 빌려 씁니다.</p><span class="eff">중복 구입 방지</span></div>
+      </div>
+      <div class="col" style="--c:var(--mis)"><h3>공통</h3>
+        <div class="idea"><b>이월 잔액을 보고 보조금 편성</b><p>2개월치 운영비를 넘는 잔액은 다음 해 보조금에서 빼고 편성합니다. 장례예식부(잔액 383만원, 연 지출 331만원), 하품2부(471만원), 여전도회찬양대(168만원) 등 8개 부서가 해당됩니다.</p><span class="eff">신규 배정 약 979만원 축소 가능 (장학위원회 잔액 5,708만원은 장학기금 성격이라 제외)</span></div>
+        <div class="idea"><b>행사 달에 맞춘 지급 일정</b><p>부서 지출이 4월, 7~8월, 11~12월에 몰리므로 보조금을 행사 계획에 맞춰 나눠 지급합니다. 잔액이 마이너스가 되는 달을 막을 수 있습니다.</p><span class="eff">선지출·가불 감소</span></div>
+        <div class="idea"><b>글로리아찬양대 잔액 보전</b><p>11월 말 잔액이 −66.6만원입니다. 2027년 첫 보조금에서 먼저 보전하도록 편성합니다.</p><span class="eff">차기 예산에 66.6만원 반영</span></div>
+      </div>
+    </div>
+    <div class="total"><b>약 1,570만~2,050만원</b><span>이월 잔액 연동(979만원) + 여름 행사 공동 계약(360만~720만원) + 음악 절기 통합(170만원) + 교육위원회 교사 행사·선물(60만~180만원)을 더한 추정치입니다. 찬양대 간식 공동 구매 효과는 간식비 금액이 확정되지 않아 빠져 있습니다. 실제 효과는 견적과 부서 협의 뒤에 확정됩니다.</span></div>
+  </div>
+</section>
+
+<style>
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+.t th,.t td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.t th{font-weight:500;color:var(--sub);border-bottom:2px solid var(--ink);font-size:14px}
+.t td.r,.t th.r{text-align:right}
+.t tr.sub td{font-weight:700;background:var(--panel)}
+.ok{display:inline-block;padding:1px 10px;border:1.5px solid var(--good);color:var(--good);border-radius:99px;font-size:13px;font-weight:700}
+@media(max-width:600px){.t{font-size:14px}.t th,.t td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;border:0;padding:3px 0;text-align:left}.stack td::before{content:attr(data-l);color:var(--sub);font-size:13px}.stack td:first-child{font-weight:700;font-size:15px}
+#full{min-width:0!important}#full thead{display:none}#full tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 14px;padding:12px 2px;border-bottom:1px solid var(--rule)}#full td{border:0;padding:0;text-align:left}#full td:first-child{grid-column:1;font-weight:700;font-size:15px}#full td:last-child{grid-column:2;grid-row:1;justify-self:end}#full td.r{text-align:right}#full td.r::before{content:attr(data-l);float:left;color:var(--sub);font-size:13px}#full tr.sub td{background:none}#full tr.sub{background:var(--panel)}}
+</style>
+<section class="band" id="plan">
+  <div class="wrap">
+    <h2>2027년 예산 편성 반영표</h2>
+    <table class="t stack" style="margin-top:18px">
+      <thead><tr><th>항목</th><th>2026년 실적</th><th>제안</th><th>예상 효과</th></tr></thead>
+      <tbody>
+        <tr><td data-l="항목">교육 여름 행사</td><td data-l="2026년 실적">6~8월 7,194만원</td><td data-l="제안">교육위원회 공동 계약·조기 예약</td><td data-l="예상 효과">360만~720만원</td></tr>
+        <tr><td data-l="항목">청년부 여름수련회</td><td data-l="2026년 실적">예산 1,000만 / 실제 약 2,121만원</td><td data-l="제안">실제 규모로 예산 책정, 회비 분담 비율 명시</td><td data-l="예상 효과">예산 초과 방지</td></tr>
+        <tr><td data-l="항목">교육 연말 선물·시상</td><td data-l="2026년 실적">11~12월 지출 3,892만원</td><td data-l="제안">연 2회 일괄 구매</td><td data-l="예상 효과">구매액의 10% 안팎</td></tr>
+        <tr><td data-l="항목">교육위원회 교사 행사·선물</td><td data-l="2026년 실적">590만원 (지출의 47%), 부서 경유 지원금 270만원</td><td data-l="제안">교사 1인당 격려비 한도, 식사·강사 방식 변경, 지원금은 부서 예산에 직접 편성</td><td data-l="예상 효과">약 60만~180만원</td></tr>
+        <tr><td data-l="항목">장학위원회</td><td data-l="2026년 실적">지급 4,766만원 / 기금 잔액 5,708만원</td><td data-l="제안">기금 적립 목표·연간 지급 한도 명시</td><td data-l="예상 효과">기금 운용 기준 마련</td></tr>
+        <tr><td data-l="항목">음악 절기 행사</td><td data-l="2026년 실적">12월·4월 1,722만원</td><td data-l="제안">음악위원회 통합 예산, 찬양대 간 찬조 폐지</td><td data-l="예상 효과">약 170만원</td></tr>
+        <tr><td data-l="항목">찬양대 간식</td><td data-l="2026년 실적">호산나·시온·글로리아 지출 4,380만원, 대부분 간식비</td><td data-l="제안">음악위원회 공동 구매 후 인원수 비례 배분</td><td data-l="예상 효과">간식비 10~20%</td></tr>
+        <tr><td data-l="항목">솔리스트 지원금</td><td data-l="2026년 실적">호산나 회계 포함 · 시온 받음(회계 미포함) + 음악위원회 월 10만원 추가 · 글로리아 없음</td><td data-l="제안">시온 추가 지원 중단, 세 찬양대 같은 기준으로 편성·기재</td><td data-l="예상 효과">형평성 확보, 연 최대 120만원</td></tr>
+        <tr><td data-l="항목">찬양사역 섹션지원</td><td data-l="2026년 실적">월 약 120만원 (연 1,440만원)</td><td data-l="제안">연간 약정으로 관리</td><td data-l="예상 효과">예측 가능한 고정비</td></tr>
+        <tr><td data-l="항목">부서 이월 잔액</td><td data-l="2026년 실적">2개월치 초과분 약 979만원</td><td data-l="제안">보조금 편성 시 차감</td><td data-l="예상 효과">약 979만원</td></tr>
+        <tr><td data-l="항목">글로리아찬양대</td><td data-l="2026년 실적">11월 말 잔액 −66.6만원</td><td data-l="제안">첫 보조금에서 보전</td><td data-l="예상 효과">66.6만원 반영</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)" id="all">
+  <div class="wrap">
+    <h2>부서별 감사 결과</h2>
+    <p class="muted" style="margin:8px 0 0;font-size:15px">단위: 원 · 잔액 = 전기이월 + 수입 − 지출 · 모든 회계의 월별 원장을 수동 검산하여 일치를 확인했습니다.</p>
+    <div class="scroll" style="margin-top:16px">
+      <table class="t" id="full" style="min-width:640px"><thead><tr><th>부서</th><th class="r">전기이월</th><th class="r">수입</th><th class="r">지출</th><th class="r">연말 잔액</th><th>판정</th></tr></thead><tbody></tbody></table>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:22px">감사 범위: 각 부서가 제출한 2026년도 예·결산 보고서와 월별 원장 전체. 영역 구분(교육·음악·선교·전도·봉사·양육)은 부서의 활동 내용을 기준으로 감사위원회가 나눈 것이며, 장학위원회는 교육에, 선교위원회는 선교에, 무의탁·브릿지·새가족·전도부·장례예식부·영어예배부는 전도·봉사·양육에 포함했습니다. 선교위원회와 장학위원회는 연간 합계(전기이월·수입·지출·잔액)로 반영했으며, 장학위원회 수입은 제출된 총수입 104,736,907원에서 전년도 이월금 58,437,907원을 뺀 46,299,000원입니다. 절감 효과는 2026년 실적에 비율을 적용한 추정치입니다.</p>
+  </div>
+</section>
+
+<script>
+{
+const DATA={"m":["25.12","26.1","26.2","26.3","26.4","26.5","26.6","26.7","26.8","26.9","26.10","26.11"],"d":[{"n":"호산나찬양대","g":"음악","c":791610,"i":20310000,"e":20577500,"b":524110,"me":[1500000,1753300,1389020,1600000,3463300,1306770,1615940,1432120,1086930,1240000,3184820,1005300],"mi":[1600000,1930000,1600000,1600000,3600000,2380000,1600000,1600000,1600000,1600000,600000,600000]},{"n":"찬양사역위원회","g":"음악","c":601686,"i":18051532,"e":18161600,"b":491618,"me":[1252000,1201000,1502000,1201000,2333000,1201000,1502000,1702000,1201000,1201600,1642000,2223000],"mi":[1550000,1500000,1500000,1500000,1500000,1500695,1500000,1500000,1500000,1500000,1500000,1500837]},{"n":"시온찬양대","g":"음악","c":1879587,"i":11621775,"e":12287812,"b":1213550,"me":[3526680,693210,543380,913420,384500,1296162,1008200,286200,902660,556880,1115620,1060900],"mi":[1620000,1000000,1000000,1000000,1000000,1000837,0,1000000,1000000,1000000,1000000,1000938]},{"n":"음악위원회","g":"음악","c":884504,"i":11218583,"e":11592350,"b":510737,"me":[1310000,400000,400000,1275500,2019920,200000,450000,1082000,1687500,350000,862000,1555430],"mi":[1500000,1000000,0,2000000,1000000,0,1000000,2000583,0,1000000,1000000,718000]},{"n":"글로리아찬양대","g":"음악","c":0,"i":10273157,"e":10939530,"b":-666373,"me":[722150,938690,607200,641920,549880,710240,1038980,407000,1490840,670720,879240,2282670],"mi":[0,1000000,1000000,1000000,1000000,2000000,250000,2023157,0,2000000,0,0]},{"n":"여전도회찬양대","g":"음악","c":1880105,"i":2401330,"e":2605410,"b":1676025,"me":[160000,300000,426590,280000,0,360000,100000,50000,0,360000,107100,461720],"mi":[50000,350000,50000,50000,50000,50769,50000,50000,50000,50000,1550000,50561]},{"n":"청년부","g":"교육","c":90104,"i":49670742,"e":48865946,"b":894900,"me":[2065139,4273910,3834420,1281210,11542200,4862703,1793068,1830622,9618074,1410660,2488360,3865580],"mi":[4000000,3500169,3270763,6941946,8353550,2500187,11020527,688,5611457,1997533,1733584,740338]},{"n":"예품1부","g":"교육","c":501630,"i":33417377,"e":33430379,"b":488628,"me":[2905120,1279042,859430,1660080,3361750,2090980,2001540,13965096,437710,1289540,212020,3368071],"mi":[2576400,2528000,2796426,2548000,3652000,2634142,584023,11373100,581286,1360000,667000,2117000]},{"n":"예품2부","g":"교육","c":740242,"i":31266830,"e":29795777,"b":2211295,"me":[2002490,564610,361150,4043360,827400,3765970,389010,6945170,1982400,618350,1617617,6678250],"mi":[2417530,306000,540000,5364100,4018000,477000,404000,8922200,542000,2339500,3661000,2275500]},{"n":"성품2부","g":"교육","c":87458,"i":29574015,"e":29364337,"b":297136,"me":[1779500,1873290,3084777,2027430,1344600,2709570,999790,2898863,7224349,1103638,1229790,3088740],"mi":[2134853,3680000,2839000,2061272,480000,2512500,3507569,6700500,983000,1382321,821000,2472000]},{"n":"성품1부","g":"교육","c":90027,"i":27538180,"e":27620578,"b":7629,"me":[1614100,1091290,4101250,1484690,1414960,2433076,527650,361160,7695117,1885900,1512830,3498555],"mi":[2132284,2363000,2521569,2289740,2467750,640500,2304316,6396000,142000,2221381,2213200,1846440]},{"n":"교육위원회","g":"교육","c":2049589,"i":11352997,"e":12648670,"b":753916,"me":[111000,473910,928750,1055200,4470420,597800,1700590,85000,536000,35000,2520000,135000],"mi":[0,0,1500000,3000000,2851000,1109,2000000,0,0,2000000,0,888]},{"n":"하품2부","g":"교육","c":3610900,"i":13784843,"e":12685200,"b":4710543,"me":[1578320,886740,869260,83680,1240210,1131990,3331710,1027460,264620,596700,561360,1113150],"mi":[456000,2281000,246100,384000,2314000,263580,3423000,644000,309000,301000,2820500,342663]},{"n":"하품3부","g":"교육","c":1210172,"i":13543681,"e":12177250,"b":2576603,"me":[2331970,708130,627350,274030,1275790,754700,2375060,721090,563080,581210,672200,1292640],"mi":[1889000,1213000,296000,1393000,414000,1763333,498000,2022000,252000,1469000,499000,1835348]},{"n":"하품1부","g":"교육","c":1848791,"i":9991217,"e":9429557,"b":2410451,"me":[1043620,777998,795910,552830,1034690,1122440,1731890,499260,430800,371600,615354,453165],"mi":[366000,335000,1597000,540000,970000,1757093,931000,375000,456000,425000,1777000,462124]},{"n":"선교위원회","g":"선교","c":8660010,"i":263069971,"e":263111000,"b":8618981,"me":null,"mi":null},{"n":"무의탁","g":"봉사","c":3785096,"i":32505626,"e":32612452,"b":3678270,"me":[2409480,1941720,2322660,2178882,2560180,1784930,2868970,2473040,1692950,3228990,2303660,6846990],"mi":[2500000,3500000,2500000,2500000,2500000,2500000,2500000,2500000,2500000,2500000,2500000,4005626]},{"n":"브릿지","g":"봉사","c":2990754,"i":12581364,"e":13083610,"b":2488508,"me":[92200,163500,652260,1703600,6383830,926420,641200,100000,542000,485700,508400,884500],"mi":[194,187,1800227,279884,4700113,1200040,82,1500101,132,77,1800103,1300224]},{"n":"새가족","g":"봉사","c":820311,"i":5250724,"e":5615590,"b":455445,"me":[183100,199520,142710,165210,179990,2053720,807740,325820,718640,198750,472930,167460],"mi":[362,0,0,800000,0,2350000,1000362,0,1000000,0,0,100000]},{"n":"전도부","g":"봉사","c":553118,"i":4000886,"e":3407960,"b":1146044,"me":[544870,0,0,115000,504560,264080,805000,231400,0,199210,221000,522840],"mi":[0,0,0,1000000,1000000,265,1000000,0,0,0,1000000,621]},{"n":"장례예식부","g":"봉사","c":5285930,"i":1853699,"e":3314100,"b":3825529,"me":[1046000,95000,202500,365000,140000,419600,141000,141000,314000,100000,46000,304000],"mi":[101092,100000,150000,150923,150000,200000,150849,250000,200000,100835,0,300000]},{"n":"영어예배부","g":"봉사","c":534330,"i":300029,"e":370300,"b":464059,"me":[312000,0,0,0,0,0,0,0,0,0,58300,0],"mi":[300000,0,0,0,0,26,0,0,0,0,0,3]},{"n":"장학위원회","g":"교육","c":58437907,"i":46299000,"e":47659580,"b":57077327,"me":null,"mi":null}],"fin":{"c":67858377,"i":3054621776,"e":3044634197,"b":77845956,"me":[289237446,200435947,279234137,285283105,219611541,322597426,200137627,212620086,256555347,196252627,267134346,315534562],"mi":[268744500,324760000,211901266,242049970,266309700,229126500,196845000,230078480,226105390,199038600,328770070,330892300]}};
+const M=DATA.m, D=DATA.d, F=DATA.fin;
+const GN={교육:'교육',음악:'음악',봉사:'전도·봉사·양육',선교:'선교'}, GV={교육:'--edu',음악:'--mus',봉사:'--mis',선교:'--msn'}, GT={선교:'#161a21'};
+const ORDER=['교육','음악','봉사','선교'];
+const MORD=ORDER.filter(g=>D.some(x=>x.g===g&&x.me));
+const won=n=>n.toLocaleString('ko-KR');
+const man=n=>{const s=n<0?'−':'';n=Math.abs(n);if(n>=1e8){const e=Math.floor(n/1e8),r=Math.round((n%1e8)/1e4);return s+e+'억'+(r?' '+r.toLocaleString('ko-KR'):'')+'만원'}return s+Math.round(n/1e4).toLocaleString('ko-KR')+'만원'};
+const mlab=m=>{const [y,mm]=m.split('.');return (mm==='12'?'25년 ':'')+mm+'월'};
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const byG=g=>D.filter(x=>x.g===g);
+const tot={i:sum(D,'i'),e:sum(D,'e'),c:sum(D,'c'),b:sum(D,'b')};
+const ge=Object.fromEntries(ORDER.map(g=>[g,sum(byG(g),'e')]));
+
+document.getElementById('kpis').innerHTML=[
+ [man(tot.i),'부서 수입 합계 ('+D.length+'개 부서)'],
+ [man(tot.e),'부서 지출 합계'],
+ [man(tot.b),'부서 연말 잔액 (전기 '+man(tot.c)+')'],
+ [man(ge.교육+ge.음악),'교육·음악 지출 (부서 지출의 '+Math.round((ge.교육+ge.음악)/tot.e*100)+'%)']
+].map(([b,s])=>`<div class="kpi"><b class="num">${b}</b><span>${s}</span></div>`).join('');
+
+document.getElementById('share').innerHTML=ORDER.map(g=>{const p=ge[g]/tot.e*100;return `<div style="flex:${p};background:var(${GV[g]});color:${GT[g]||'#fff'}" title="${GN[g]} ${man(ge[g])}">${p.toFixed(0)}%</div>`}).join('');
+document.getElementById('glist').innerHTML=ORDER.map(g=>`<li><span><i class="dot" style="background:var(${GV[g]})"></i><b>${GN[g]}</b> <span class="muted" style="font-size:14px">${byG(g).length}개 부서</span></span><span class="num">${man(ge[g])}</span><span class="num muted">${(ge[g]/tot.e*100).toFixed(1)}%</span></li>`).join('');
+
+const rows=(list,max)=>list.map(x=>`<div class="row" title="${x.n}: 수입 ${won(x.i)}원 · 지출 ${won(x.e)}원 · 잔액 ${won(x.b)}원"><span>${x.n}</span><span class="bar" style="width:${(x.e/max*100).toFixed(1)}%;background:var(${GV[x.g]})"></span><span class="v num">${man(x.e)}</span></div>`).join('');
+const sorted=[...D].sort((a,b)=>b.e-a.e);
+document.getElementById('rank').innerHTML=rows(sorted,sorted[0].e);
+const emx=Math.max(...D.filter(x=>x.g!=='선교').map(x=>x.e));
+document.getElementById('mrank').innerHTML=rows([...byG('음악')].sort((a,b)=>b.e-a.e),emx);
+const stages=[['청년부',['청년부']],['중고등 (성품)',['성품1부','성품2부']],['초등 (예품)',['예품1부','예품2부']],['영유아·유치 (하품)',['하품1부','하품2부','하품3부']],['교육위원회',['교육위원회']],['장학위원회',['장학위원회']]];
+document.getElementById('erank').innerHTML=stages.map(([t,ns])=>{const l=ns.map(n=>D.find(x=>x.n===n));return `<div class="stage">${t} · ${man(sum(l,'e'))}</div><div class="rows">${rows(l,emx)}</div>`}).join('');
+
+const tipAt=(tip,fig,html,x,y)=>{tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,W=fig.clientWidth;tip.style.left=Math.min(Math.max(0,x-w/2),W-w)+'px';tip.style.top=Math.max(0,y-tip.offsetHeight-10)+'px'};
+
+const ms=document.getElementById('msvg'),mf=document.getElementById('mfig'),mt=document.getElementById('mtip');
+const mon=M.map((m,k)=>{const v=Object.fromEntries(MORD.map(g=>[g,byG(g).reduce((s,x)=>s+(x.me?x.me[k]:0),0)]));return {m,v,t:MORD.reduce((s,g)=>s+v[g],0)}});
+const notes={0:'성탄',4:'부활절',7:'여름행사',8:'여름행사',11:'연말'};
+const drawM=()=>{const W=ms.clientWidth,H=ms.clientHeight,L=W<520?46:52,R=8,T=30,B=30,pw=W-L-R,ph=H-T-B;
+ const max=Math.ceil(Math.max(...mon.map(x=>x.t))/1e7)*1e7, y=v=>T+ph-v/max*ph, bw=pw/12, gap=Math.max(4,bw*.28);
+ let s='';for(let v=0;v<=max;v+=1e7){s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v===0?'0':W<520?(v/1e7)+'천만':v/1e4+'만'}</text>`}
+ mon.forEach((d,k)=>{let acc=0;const x=L+k*bw+gap/2,w=bw-gap;
+  MORD.forEach((g,j)=>{const h=d.v[g]/max*ph;const top=y(acc+d.v[g]);s+=`<rect x="${x}" y="${top+ (j?1:0)}" width="${w}" height="${Math.max(0,h-(j?1:0)-(j===0?0:1))}" fill="var(${GV[g]})" rx="${j===2?3:0}"/>`;acc+=d.v[g]});
+  if(notes[k]&&W>=520&&!(k===8))s+=`<text x="${k===7?x+w+gap/2:x+w/2}" y="${y(Math.max(d.t,k===7?mon[8].t:0))-8}" text-anchor="middle" style="fill:var(--ink)">${notes[k]}</text>`;
+  if(W>=520||k%2===0)s+=`<text x="${x+w/2}" y="${H-10}" text-anchor="middle">${W<520?d.m.split('.')[1]:mlab(d.m)}</text>`;
+  s+=`<rect class="hit" data-k="${k}" x="${L+k*bw}" y="${T}" width="${bw}" height="${ph}" fill="transparent"/>`});
+ ms.innerHTML=s;
+ ms.querySelectorAll('.hit').forEach(r=>{const show=()=>{const k=+r.dataset.k,d=mon[k];tipAt(mt,mf,`<b>${mlab(d.m)} · 합계 ${man(d.t)}</b><br>${MORD.map(g=>`<i class="dot" style="background:var(${GV[g]})"></i>${GN[g]} <span class="num">${man(d.v[g])}</span>`).join('<br>')}`,L+k*bw+bw/2,y(d.t))};r.addEventListener('pointerenter',show);r.addEventListener('click',show);r.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')mt.style.display='none'})})};
+const roM=new ResizeObserver(drawM);roM.observe(ms);
+
+const fs=document.getElementById('fsvg'),ff=document.getElementById('ffig'),ft=document.getElementById('ftip');
+const drawF=()=>{const W=fs.clientWidth,H=fs.clientHeight,L=W<520?38:44,R=6,T=10,B=26,pw=W-L-R,ph=H-T-B;
+ const max=4e8,y=v=>T+ph-v/max*ph,bw=pw/12,w=(bw-6)/2;let s='';
+ for(let v=0;v<=max;v+=1e8)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v/1e8}억</text>`;
+ M.forEach((m,k)=>{const x=L+k*bw+3;s+=`<rect x="${x}" y="${y(F.mi[k])}" width="${w-1}" height="${ph-(y(F.mi[k])-T)}" fill="var(--edu)" rx="2"/><rect x="${x+w+1}" y="${y(F.me[k])}" width="${w-1}" height="${ph-(y(F.me[k])-T)}" fill="color-mix(in srgb,var(--sub) 55%,var(--bg))" rx="2"/>`;
+  if(W>=520||k%2===0)s+=`<text x="${x+w}" y="${H-6}" text-anchor="middle">${m.split('.')[1]}월</text>`;
+  s+=`<rect class="hit" data-k="${k}" x="${L+k*bw}" y="${T}" width="${bw}" height="${ph}" fill="transparent"/>`});
+ fs.innerHTML=s;
+ fs.querySelectorAll('.hit').forEach(r=>{const show=()=>{const k=+r.dataset.k;tipAt(ft,ff,`<b>${mlab(M[k])}</b><br><i class="dot" style="background:var(--edu)"></i>수입 <span class="num">${man(F.mi[k])}</span><br><i class="dot" style="background:var(--sub)"></i>지출 <span class="num">${man(F.me[k])}</span>`,L+k*bw+bw/2,y(Math.max(F.mi[k],F.me[k])))};r.addEventListener('pointerenter',show);r.addEventListener('click',show);r.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')ft.style.display='none'})})};
+const roF=new ResizeObserver(drawF);roF.observe(fs);
+document.addEventListener('click',e=>{if(!e.target.closest('.hit')){mt.style.display='none';ft.style.display='none'}});
+
+const tr=(n,c,i,e,b,cls='')=>`<tr class="${cls}"><td>${n}</td><td class="r num" data-l="전기이월">${won(c)}</td><td class="r num" data-l="수입">${won(i)}</td><td class="r num" data-l="지출">${won(e)}</td><td class="r num" data-l="연말 잔액">${won(b)}</td><td>${cls?'':'<span class="ok">적합</span>'}</td></tr>`;
+let h='';ORDER.forEach(g=>{const l=byG(g);h+=tr(`<i class="dot" style="background:var(${GV[g]})"></i>${GN[g]} 소계`,sum(l,'c'),sum(l,'i'),sum(l,'e'),sum(l,'b'),'sub');l.forEach(x=>h+=tr(x.n,x.c,x.i,x.e,x.b))});
+h+=tr(D.length+'개 부서 합계',tot.c,tot.i,tot.e,tot.b,'sub');
+h+=tr('재정부 (교회 일반회계)',F.c,F.i,F.e,F.b);
+document.querySelector('#full tbody').innerHTML=h;
+}
+</script>
+</body>
+</html>
